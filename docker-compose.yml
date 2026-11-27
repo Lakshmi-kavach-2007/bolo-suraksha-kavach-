@@ -1,0 +1,7 @@
+services:
+  bolo-suraksha-kavach:
+    build: .
+    container_name: bolo-suraksha-kavach-app
+    ports:
+      - "8080:80"
+    restart: unless-stopped
