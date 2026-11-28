@@ -162,4 +162,23 @@ document.getElementById("micBtn").addEventListener("click", function () {
     statusEl.innerText = "आपने कहा: \"" + text + "\"";
     createReport(text);
   };
+  
   rec.onerror = function () {
+    statusEl.innerText = "आवाज़ स्पष्ट नहीं मिली - आप ऊपर 'जज लाइव डेमो चलाएं' भी दबा सकती हैं।";
+    micBtn.classList.remove("listening");
+  };
+  rec.onend = function () { micBtn.classList.remove("listening"); };
+  rec.start();
+});
+
+document.getElementById("judgeDemoBtn").addEventListener("click", function () {
+  stopDanger();
+  document.getElementById("voiceStatus").innerText = "⚡ जज डेमो चल रहा है: फ्रॉड अलर्ट और सायरन...";
+  document.getElementById("scanInput").value = "http://bit.ly";
+  triggerDanger("लाइव डेमो: नकली बैंक KYC लिंक पकड़ा गया। स्क्रीन लाल हो गई है और चेतावनी दी जा रही है!");
+  setTimeout(function () {
+    stopDanger();
+    document.getElementById("voiceStatus").innerText = "🗣️ यूज़र ने बोला: 'मेरे साथ फ्रॉड हो गया है, 1930 से जोड़ें'";
+    createReport("मेरे साथ धोखाधड़ी हो गई है, कृपया मेरे फोन से सबूत लेकर 1930 पर रिपोर्ट भेजें");
+  }, 13000);
+});
